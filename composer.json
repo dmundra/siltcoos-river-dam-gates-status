@@ -1,6 +1,6 @@
 {
     "name": "drupal/legacy-project",
-    "description": "Project template for Drupal 9 projects with composer following drupal/drupal layout",
+    "description": "Project template for Drupal projects with composer following drupal/drupal layout",
     "type": "project",
     "license": "GPL-2.0-or-later",
     "homepage": "https://www.drupal.org/project/drupal",
@@ -32,7 +32,6 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "config": {
-        "sort-packages": true,
         "allow-plugins": {
             "composer/installers": true,
             "cweagans/composer-patches": true,
@@ -40,8 +39,11 @@
             "drupal/core-composer-scaffold": true,
             "drupal/core-project-message": true,
             "drupal/core-vendor-hardening": true,
+            "php-http/discovery": true,
+            "phpstan/extension-installer": true,
             "symfony/runtime": true
-        }
+        },
+        "sort-packages": true
     },
     "extra": {
         "drupal-scaffold": {
@@ -90,7 +92,7 @@
                 "<bg=blue;fg=white>                                                         </>",
                 "",
                 "<bg=yellow;fg=black>Next steps</>:",
-                "  * Install the site: https://www.drupal.org/docs/8/install",
+                "  * Install the site: https://www.drupal.org/docs/installing-drupal",
                 "  * Read the user guide: https://www.drupal.org/docs/user_guide/en/index.html",
                 "  * Get support: https://www.drupal.org/support",
                 "  * Get involved with the Drupal community:",
@@ -103,5 +105,9 @@
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "^1.1.1",
         "drupal/coder": "^9.0"
+    },
+    "scripts": {
+      "post-install-cmd": ["rm -f core/install.php"],
+      "post-update-cmd": ["rm -f core/install.php"]
     }
 }
