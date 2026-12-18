@@ -19,7 +19,7 @@
         "cweagans/composer-patches": "^2.0",
         "drupal/auto_entitylabel": "^3.0@beta",
         "drupal/core-composer-scaffold": "^11",
-        "drupal/core-project-message": "^11",
+        "drupal/core-project-message": "^12",
         "drupal/core-recommended": "^11",
         "drupal/core-vendor-hardening": "^11.2",
         "drupal/nice_filemime": "^3.0",
